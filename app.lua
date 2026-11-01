@@ -1,10 +1,10 @@
 --[[#######################################################################
 ##  app.lua                                                              ##
-##                BattUseView - app                                      ##
+##                ModelList - app                                        ##
 ##                                                                       ##
 ## Author: BeGab                                                         ##
 ##                                                                       ##
-## URL   : https://github.com/Be-Gab/BattUseView                         ##
+## URL   : https://github.com/Be-Gab/ModelList                           ##
 ##                                                                       ##
 ##                      Copyright (C) "BeGab"                            ##
 ##                                                                       ##
@@ -96,9 +96,6 @@ end
 local function modelsNamesForCfgFiles( aCfgFiles, aAllModel )	 
 	local cfgModels	= {}, id
 	
-	-- app.d.printAssoc( "aAllModel" , aAllModel )
-	-- app.d.printAssoc( "aCfgFiles" , aCfgFiles )
-	
 	for k , f in ipairs( cfgFiles ) do
 	
 		id = tonumber( string.match( f , "(%d+)") )
@@ -171,24 +168,6 @@ local function proc_ShowModelList()
 
 	lvgl.clear()
 	
---[[#######################################################################
-[box  - fullScreen
-	[rectangle
-		[Label:title] ,
-		[button: close ]
-	],
-	[ box, scroll
-		[ rectanle
-			[label ], id
-			[label ], name
-			[label ], filename
-			[label ], rx data
-		] ,
-		..
-	]
-]
-#########################################################################]] 	
-	
 	ui =                                     
 	{
 		{	type = "box", -- id = "fullScreen" ,
@@ -233,9 +212,6 @@ local function proc_ShowModelList()
 		}
 	}
 	
-	-- app.d.printAssoc( " proc_ShowModelList() : ui" , ui  )
-	-- app.d.printAssoc( " proc_ShowModelList() : lineUi" , lineUi  )
-	
 	lvgl.build( ui )	
 
 	app.state = app.STATE.SHOW_MODEL_LIST_WAIT
@@ -244,33 +220,8 @@ end
 
 local function state_INIT()
 	
+	app.d	=	loadScript( app.otsFolder .. "d.lua"   , "tbd" )( app.shortname )
 	-- -----------------------------------------------------------------------
-	
-		app.d	=	loadScript( app.otsFolder .. "d.lua"   , "tbd" )( app.shortname )
-		-- app.dt=	loadScript( app.appFolder .. "dt.lua"  , "tbd" )( app )
-
-		-- TODO : Set AppLog file.
-		-- app.d.setLogFile( "BUV" )
-		-- app.d.log( "setLogFile()" ,  "BUV ..." , "state_INIT()" )
-		
-		-- -----------------------------------------------------------------------
-		-- app.cbm = loadScript( app.appFolder .. "cbm.lua"   , "tbd" )( app )
-		
-		-- app.cbm.load(	app.appFolder .. "/csvfile.lua" , 
-							-- app.appFolder .. "/batfiles/" .. "batmodel.csv" )
-		
-		
-		-- app.cbm.test()
-		
-
-		-- app.modelList = getModelsTable()		-- All model on the radio
-		-- app.d.printAssoc( "state_INIT() :: getModelsTable() ->" ,  app.modelList )
-
-
-		-- -- Search Model name for all models\*.cfg
-		-- cfgFiles = getFilesByExtension( app.appFolder .. "/models" , ".cfg")
-		-- app.aCfgModels	= modelsNamesForCfgFiles( cfgFiles, app.modelList )	 
-
 	app.state = app.STATE.SHOW_MODEL_LIST
 	
 	return 0
@@ -315,6 +266,5 @@ function A.run(event, touchState)
 
    return 0
 end
-
 
 return A

@@ -3,7 +3,7 @@
 ##                BattUse - myDebug functions                            ##
 ##                                                                       ##
 ## Author: BeGab                                                         ##
-## URL   : https://github.com/Be-Gab/BattUse                             ##
+## URL   : https://github.com/Be-Gab/ModelList                           ##
 ##                                                                       ##
 ##                      Copyright (C) "BeGab"                            ##
 ##                                                                       ##

@@ -4,9 +4,9 @@
 ##                ModelIDs - main                                        ##
 ##                                                                       ##
 ## Author: BeGab                                                         ##
-## Date:    2026-04-01                                                   ##
-## Version: 1.0                                                          ## 
-## URL   : https://github.com/Be-Gab/ModelIDs                            ##
+## Date:    2026-11-01                                                   ##
+## Version: 1.0.0                                                        ## 
+## URL   : https://github.com/Be-Gab/ModelList                           ##
 ##                                                                       ##
 ##                      Copyright (C) "BeGab"                            ##
 ##                                                                       ##
@@ -18,7 +18,7 @@
 -- /(.:ModelList.|.:ModelList.^f_stat|filerw|error^f_stat|warning|^f_stat|-(E|W)-)/i
 
 local app	= {}
-		app.ver			= "1.0"
+		app.ver			= "1.0.0"
 		app.shortname	= "ModelList"
 		app.name			= "ModelList"
 		app.otsFolder	= "/SCRIPTS/TOOLS/ModelList/"		-- One-Time-Script Path
